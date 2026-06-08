@@ -2,9 +2,10 @@
 
 #!/bin/bash
 
-OUTPUT_FILE="app.log"
-true > "$OUTPUT_FOLDER/$OUTPUT_FILE"
+OUTPUT_FILE="logs/app"
+true > "$OUTPUT_FILE"
 
+for num in {1..4}; do
 # Definicje danych do losowania
 LEVELS=("SUCCESS" "SUCCESS" "SUCCESS" "WARNING" "CRITICAL")
 IPS=("192.168.1.50" "10.0.0.15" "172.16.254.1" "192.168.1.110" "10.0.0.22")
@@ -44,6 +45,7 @@ do
 
     # Inkrementacja o 1 sekundę (zapewnia idealną chronologię)
     CURRENT_EPOCH=$((CURRENT_EPOCH + 1))
-done > "$OUTPUT_FILE"
+done > "$OUTPUT_FILE$num.log"
 
-echo "Gotowe! Logi zapisano w pliku: $OUTPUT_FILE"
+echo "Gotowe! Logi zapisano w pliku: $OUTPUT_FILE$num.log"
+done
